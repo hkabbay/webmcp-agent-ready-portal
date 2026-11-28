@@ -1,4 +1,4 @@
-# agent-ready-portal
+# webmcp-agent-ready-portal
 
 **When your customer's procurement agent shows up at your sales portal, can it do business with you?**
 
