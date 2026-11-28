@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferrowind Business Portal (demo)</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- Dev-only: fills in document.modelContext when the browser has no native WebMCP. -->
+  <script src="/webmcp-polyfill.js"></script>
+  <script src="/app.js" defer></script>
+  <script src="/webmcp-tools.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="logo">F</span> Ferrowind <span class="muted">Business Portal</span></div>
+    <div id="who" class="muted">Not signed in</div>
+  </header>
+
+  <main id="app">
+    <!-- sign in -->
+    <section id="view-login" class="card view">
+      <h2>Sign in to your business account</h2>
+      <label>Account
+        <select id="account">
+          <option value="">Choose…</option>
+          <option value="acme-mfg">Acme Manufacturing</option>
+        </select>
+      </label>
+      <button id="btn-login" class="primary">Sign in</button>
+    </section>
+
+    <!-- catalog -->
+    <section id="view-catalog" class="card view hidden">
+      <div class="row">
+        <h2>Products</h2>
+        <button id="btn-go-quote" class="ghost">Quote (<span id="line-count">0</span>)</button>
+      </div>
+      <div class="row">
+        <input id="search" placeholder="Search products" />
+        <button id="btn-search">Search</button>
+      </div>
+      <ul id="results" class="list"></ul>
+    </section>
+
+    <!-- configure -->
+    <section id="view-config" class="card view hidden">
+      <h2 id="cfg-title">Configure</h2>
+      <div class="grid">
+        <label>Quantity (sites)<input id="cfg-qty" type="number" min="1" value="1" /></label>
+        <label>Term
+          <select id="cfg-term">
+            <option value="12">12 months</option>
+            <option value="24">24 months</option>
+            <option value="36" selected>36 months</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>SLA</legend>
+          <label class="inline"><input type="radio" name="sla" value="standard" checked /> Standard</label>
+          <label class="inline"><input type="radio" name="sla" value="premium" /> Premium</label>
+        </fieldset>
+      </div>
+      <div class="row">
+        <button id="btn-price">Get my price</button>
+        <div id="cfg-price" class="price muted">—</div>
+      </div>
+      <div class="row">
+        <button id="btn-back" class="ghost">Back</button>
+        <button id="btn-add" class="primary" disabled>Add to quote</button>
+      </div>
+    </section>
+
+    <!-- quote -->
+    <section id="view-quote" class="card view hidden">
+      <div class="row"><h2>Your quote</h2><button id="btn-more" class="ghost">Add products</button></div>
+      <table id="quote-lines"><thead><tr><th>Product</th><th>Qty</th><th>Term</th><th>SLA</th><th>Monthly</th></tr></thead><tbody></tbody></table>
+      <label>Note for your account team<textarea id="quote-note" rows="2"></textarea></label>
+      <div class="row">
+        <button id="btn-draft">Save draft</button>
+        <button id="btn-submit" class="primary" disabled>Submit for pricing review</button>
+      </div>
+      <div id="quote-status" class="muted"></div>
+    </section>
+  </main>
+
+  <!-- approval card: the only way a quote gets submitted -->
+  <div id="approval" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="card approval">
+      <div class="tag" id="approval-tag">Approval needed</div>
+      <h3 id="approval-title">Submit quote?</h3>
+      <p id="approval-body"></p>
+      <div class="row">
+        <button id="btn-decline" class="ghost">Decline</button>
+        <button id="btn-approve" class="primary">Approve and submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- demo HUD, shown with ?hud=1 -->
+  <aside id="hud" class="hud hidden">
+    <div class="hud-head"><span id="hud-title">Agent activity</span><span id="hud-count">0</span></div>
+    <ol id="hud-log"></ol>
+  </aside>
+</body>
+</html>
